@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DOCKYARD — Rig, Lift &amp; Topple</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #141c24; font-family: system-ui, sans-serif; }
+  #wrap { max-width: 1280px; margin: 0 auto; padding: 10px; }
+  #hud {
+    display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center;
+    color: #f2f5f7; background: #1d2833; border: 1px solid #33414f;
+    border-radius: 8px; padding: 8px 12px; margin-bottom: 8px;
+  }
+  #hud h1 { font-size: 18px; margin: 0; color: #f2c230; letter-spacing: 0.5px; }
+  #hud .stat { font-size: 14px; font-weight: 600; }
+  #hud-lift { color: #8fd3ff; }
+  #hud-challenges { display: flex; gap: 10px; flex-wrap: wrap; }
+  #hud-challenges .challenge { font-size: 12px; color: #c7d2dc; }
+  #hud-challenges .challenge.done { color: #7ddb8a; font-weight: 700; }
+  #hud-tool-hint { font-size: 12px; color: #9fb0bf; width: 100%; }
+  #hud-paused {
+    display: none; color: #f2c230; font-weight: 800; font-size: 14px;
+  }
+  #game-canvas {
+    display: block; width: 100%; height: auto; background: #7ec3e8;
+    border: 1px solid #33414f; border-radius: 8px; touch-action: none; cursor: crosshair;
+  }
+  #toolbar {
+    display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px;
+  }
+  #toolbar button {
+    font: 600 13px system-ui, sans-serif; color: #e8eef2;
+    background: #26313d; border: 1px solid #3d4c5c; border-radius: 6px;
+    padding: 8px 10px; cursor: pointer;
+  }
+  #toolbar button:hover { background: #32404f; }
+  #toolbar button.active { background: #f2c230; color: #141c24; border-color: #f2c230; }
+  #toolbar button.utility { background: #1d2833; color: #9fb0bf; }
+  #help { color: #8fa2b1; font-size: 12px; margin-top: 8px; line-height: 1.5; }
+  #game-errors { color: #ff7a6b; font-size: 12px; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div id="hud">
+    <h1>DOCKYARD — Rig, Lift &amp; Topple</h1>
+    <span class="stat" id="hud-steel">Steel 120</span>
+    <span class="stat" id="hud-score">Score 0</span>
+    <span class="stat" id="hud-lift">Crane load 0 t</span>
+    <span id="hud-paused">PAUSED — press P to resume</span>
+    <div id="hud-challenges"></div>
+    <div id="hud-tool-hint"></div>
+  </div>
+  <canvas id="game-canvas" width="1280" height="720"></canvas>
+  <div id="toolbar">
+    <button data-tool="beam" title="Drag to build a beam">1 · Steel Beam (4)</button>
+    <button data-tool="wood" title="Drag to build a plank">2 · Wood Plank (2)</button>
+    <button data-tool="crate" title="Click to drop a crate">3 · Crate (6)</button>
+    <button data-tool="ball" title="Click to drop a ball">4 · Ball (3)</button>
+    <button data-tool="rope" title="Drag between two parts">5 · Rope (2)</button>
+    <button data-tool="hook" title="A/D trolley, W/S hook, Space grab/release">6 · Crane Hook</button>
+    <button data-tool="wreck" title="Drag the ball, let go to swing">7 · Wrecking Ball</button>
+    <button data-tool="cannon" title="Click to fire a crate">8 · Cannon</button>
+    <button data-tool="erase" title="Click a part to remove it">9 · Eraser</button>
+    <button data-tool="grab" title="Drag any part around">0 · Grab</button>
+    <button data-tool="testcrate" class="utility" title="Drop a test crate on the left quay">Test Crate</button>
+    <button data-tool="pause" class="utility" title="Pause (P)">Pause</button>
+    <button data-tool="gravity" class="utility" title="Toggle gravity (G)">Gravity</button>
+    <button data-tool="reset" class="utility" title="Reset the yard (R)">Reset</button>
+  </div>
+  <div id="help">
+    Build across the water gap, rig the crane to lift cargo, swing the wrecking ball at the
+    container tower, and fire the cannon at the barge target. Beams turn red as they strain —
+    rebuild stronger before they snap. Three challenges, one yard: span the gap, topple the
+    tower, land a crate on the target.
+  </div>
+  <div id="game-errors"></div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
